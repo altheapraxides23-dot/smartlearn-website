@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Online Learning</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f4f4f4;
+}
+
+/* HEADER */
+header {
+  background: #2c7a7b;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+input {
+  padding: 5px;
+}
+
+/* LAYOUT */
+.nav-container {
+    display: flex;           
+    justify-content: space-between; 
+    gap: 10px;               
+    margin: 10px 0;         
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    flex: 1;              
+    gap: 5px;            
+}
+
+.nav-links button {
+    flex: 1;              
+    padding: 5px 10px;
+    front-size: 14px;
+    background-color: white;
+    border: 1px solid #000;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-links button {
+    padding: 5px 15px;
+    background-color: white;
+    border: 1px solid #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) 
+    .nav-links button 
+        font-size: 12px;
+        padding: 4px 8px;
+
+/* CENTER */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* VIDEO + FEATURE */
+.content-row {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    align-items: stretch; 
+}
+
+/* Video Section */
+.content-row {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    align-items: stretch; /* Sinisiguro nito na pantay ang taas ng lahat ng columns */
+}
+
+/* Video Section */
+.video-section {
+    flex: 2; /* Mas malapad ang video */
+}
+.video-section iframe {
+    width: 100%;
+    height: 450px; /* Base height ng video */
+    border-radius: 5px;
+}
+
+/* Feature Materials (Pantay ang height sa video) */
+.materials-section {
+    flex: 1;
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Ikatlong Column (Course + Lesson Card Content) */
+.course-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Pinagpapatong ang laman nito */
+    gap: 15px; /* Espasyo sa pagitan ng dalawang maliliit na box */
+}
+
+.course-section-small {
+    flex: 1; /* Hahati sila sa space */
+    position: relative;
+    background-color: #e9ecef;
+    border: 1px solid #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lesson-card-content {
+    flex: 1; /* Hahati sila sa space */
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Icon sa loob ng Course */
+.top-right-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.lesson-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    margin-top: -10px; 
+}
+
+.lesson-content-panel {
+    flex: 1; 
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.download-btn {
+    margin-top: 10px;
+    background: #fff;
+    border: 1px solid #000;
+    padding: 5px 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.top-right-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;     /* Pwedeng 'none' kung ayaw mo ng background */
+    border: 1px solid #ddd;
+    border-radius: 50%;    /* Para bilog */
+    padding: 8px;
+    font-size: 20px;
+    cursor: pointer;       /* Lalabas ang kamay pag tinutok ang mouse */
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+}
+
+.top-right-icon:hover {
+    background-color: #f0f0f0; /* Mag-iiba ang kulay pag tinapatan */
+    transform: scale(1.1);     /* Lalaki ng konti */
+}
+
+/* FOOTER */
+footer {
+  background: #2c7a7b;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-around;
+}
+
+/* ACCOUNT MENU */
+.account-menu {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  bottom: 40px;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+}
+
+.dropdown button {
+  display: block;
+  width: 100%;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+  <h3>SMART ONLINE LEARNING</h3>
+
+  <div class="top-right">
+    <input type="text" placeholder="Search...">
+    <button onclick="activities()">Activities</button>
+    <button onclick="toggleMenu()">Account</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- LEFT MENU -->
+  <div class="nav-container">
+    <div class="nav-links">
+        <button>Home</button>
+        <button>My Course</button>
+        <button>Department</button>
+        <button>Community</button>
+        <button>Latest</button>
+    </div>
+    
+    <div class="menu-bar">
+        <button>☰</button>
+    </div>
+</div>
+
+  <!-- CENTER -->
+  <div class="main">
+
+<div class="content-row">
+    <div class="video-section">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div class="materials-section">
+        <h3>Feature Learning Materials</h3>
+        <p>Access your documents here.</p>
+        <button>Open Material</button>
+    </div>
+
+    <div class="course-column">
+        <div class="course-section-small">
+            <div class="top-right-icon"><span>💬</span></div>
+            <h3>Course</h3>
+        </div>
+        
+        <div class="lesson-card-content">
+            <h3>Lesson Card Content</h3>
+            </div>
+    </div>
+</div>
+
+<div class="lesson-container">
+    <div class="lesson-content-panel">
+        <p>Lesson Content Panel</p>
+        <button class="download-btn">
+            <span>&#129047;</span> </button>
+    </div>
+
+    <div class="lesson-content-panel">
+        <p>Lesson Content Panel</p>
+        <button class="download-btn">
+            <span>&#129047;</span>
+        </button>
+    </div>
+
+    <div class="lesson-content-panel">
+        <p>Lesson Content Panel</p>
+        <button class="download-btn">
+            <span>&#129047;</span>
+        </button>
+    </div>
+</div>
+
+<!-- ACCOUNT MENU -->
+<div class="account-menu">
+  <div class="dropdown" id="menu">
+    <button onclick="profile()">Profile</button>
+    <button onclick="settings()">Settings</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h4>About Us</h4>
+    <p>Smart Online Learning platform</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p>Courses</p>
+    <p>Support</p>
+  </div>
+
+  <div>
+    <h4>Other</h4>
+    <p>Privacy Policy</p>
+  </div>
+</footer>
+
+<script>
+function nav(name) {
+  alert(name + " clicked");
+}
+
+function activities() {
+  alert("Activities opened");
+}
+
+function openMaterial() {
+  alert("Opening learning materials");
+}
+
+function openCourse() {
+  alert("Opening course");
+}
+
+function prev() {
+  alert("Previous lesson");
+}
+
+function next() {
+  alert("Next lesson");
+}
+
+function toggleMenu() {
+  let menu = document.getElementById("menu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function profile() {
+  alert("Profile");
+}
+
+function settings() {
+  alert("Settings");
+}
+
+function logout() {
+  alert("Logged out");
+}
+</script>
+
+</body>
+</html>
